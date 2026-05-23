@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 222 28% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 28% 9%;
+    --primary: 24 92% 53%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 210 18% 94%;
+    --secondary-foreground: 222 28% 12%;
+    --muted: 210 18% 95%;
+    --muted-foreground: 215 12% 42%;
+    --accent: 32 96% 92%;
+    --accent-foreground: 24 80% 22%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 18% 88%;
+    --input: 214 18% 88%;
+    --ring: 184 74% 34%;
+  }
+  .dark {
+    --background: 220 20% 7%;
+    --foreground: 210 22% 96%;
+    --card: 220 18% 10%;
+    --card-foreground: 210 22% 96%;
+    --primary: 28 92% 58%;
+    --primary-foreground: 220 25% 8%;
+    --secondary: 220 14% 15%;
+    --secondary-foreground: 210 22% 96%;
+    --muted: 220 14% 15%;
+    --muted-foreground: 215 13% 68%;
+    --accent: 28 38% 16%;
+    --accent-foreground: 32 95% 76%;
+    --destructive: 0 62% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 176 64% 58%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased transition-colors duration-300; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  button, input, textarea, select, .calm-card, .rounded-lg { @apply transition-colors duration-200; }
+}
+
+@layer components {
+  .page-shell { @apply mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8; }
+  .section-grid { @apply grid gap-4 md:grid-cols-2 xl:grid-cols-4; }
+  .calm-card { @apply rounded-lg border bg-card text-card-foreground shadow-sm; }
+  .accent-green { @apply text-emerald-700 dark:text-emerald-300; }
+  .accent-orange { @apply text-orange-700 dark:text-orange-300; }
+}

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { applyTheme } from "@/components/layout/ThemeToggle";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { DSAPage } from "@/pages/DSAPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { RoadmapPage } from "@/pages/RoadmapPage";
 import { SettingsPage } from "@/pages/SettingsPage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { TodayPage } from "@/pages/TodayPage";
 import { AgenticAIPage, FullStackPage, SystemDesignPage } from "@/pages/TrackPages";
 
@@ -39,7 +40,7 @@ export function App() {
   return (
     <Routes>
       <Route element={<AppLayout data={data} settings={data.settings} currentDayNumber={currentDayNumber} onThemeChange={(theme) => updateSettings({ ...data.settings, theme })} />}>
-        <Route path="/" element={<Navigate to="/today" replace />} />
+        <Route path="/" element={<TodayPage data={data} onUpdateTask={updateTask} onUpdateDSAProblem={updateDSAProblem} onSaveNote={upsertStickyNote} onDeleteNote={deleteStickyNote} />} />
         <Route path="/today" element={<TodayPage data={data} onUpdateTask={updateTask} onUpdateDSAProblem={updateDSAProblem} onSaveNote={upsertStickyNote} onDeleteNote={deleteStickyNote} />} />
         <Route path="/roadmap" element={<RoadmapPage data={data} />} />
         <Route path="/roadmap/:dayId" element={<DayDetailPage data={data} onUpdateTask={updateTask} onUpdateDSAProblem={updateDSAProblem} onSaveNote={upsertStickyNote} onDeleteNote={deleteStickyNote} />} />
@@ -50,6 +51,7 @@ export function App() {
         <Route path="/projects" element={<ProjectsPage data={data} onUpdateProject={updateProject} />} />
         <Route path="/analytics" element={<AnalyticsPage data={data} />} />
         <Route path="/settings" element={<SettingsPage data={data} onUpdateSettings={updateSettings} onImport={importData} onReset={resetData} />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
